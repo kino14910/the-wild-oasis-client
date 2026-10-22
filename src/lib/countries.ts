@@ -1,0 +1,73 @@
+export type Country = {
+  name: string
+  flag: string
+}
+
+// Bundled reference data: removes a runtime dependency on an external
+// countries API that is only used to fill a profile field.
+export const COUNTRIES: Country[] = [
+  { name: 'Afghanistan', flag: '🇦🇫' },
+  { name: 'Albania', flag: '🇦🇱' },
+  { name: 'Algeria', flag: '🇩🇿' },
+  { name: 'Argentina', flag: '🇦🇷' },
+  { name: 'Australia', flag: '🇦🇺' },
+  { name: 'Austria', flag: '🇦🇹' },
+  { name: 'Belgium', flag: '🇧🇪' },
+  { name: 'Brazil', flag: '🇧🇷' },
+  { name: 'Bulgaria', flag: '🇧🇬' },
+  { name: 'Canada', flag: '🇨🇦' },
+  { name: 'Chile', flag: '🇨🇱' },
+  { name: 'China', flag: '🇨🇳' },
+  { name: 'Colombia', flag: '🇨🇴' },
+  { name: 'Croatia', flag: '🇭🇷' },
+  { name: 'Czechia', flag: '🇨🇿' },
+  { name: 'Denmark', flag: '🇩🇰' },
+  { name: 'Egypt', flag: '🇪🇬' },
+  { name: 'Estonia', flag: '🇪🇪' },
+  { name: 'Finland', flag: '🇫🇮' },
+  { name: 'France', flag: '🇫🇷' },
+  { name: 'Germany', flag: '🇩🇪' },
+  { name: 'Greece', flag: '🇬🇷' },
+  { name: 'Hungary', flag: '🇭🇺' },
+  { name: 'Iceland', flag: '🇮🇸' },
+  { name: 'India', flag: '🇮🇳' },
+  { name: 'Indonesia', flag: '🇮🇩' },
+  { name: 'Ireland', flag: '🇮🇪' },
+  { name: 'Israel', flag: '🇮🇱' },
+  { name: 'Italy', flag: '🇮🇹' },
+  { name: 'Japan', flag: '🇯🇵' },
+  { name: 'Latvia', flag: '🇱🇻' },
+  { name: 'Lithuania', flag: '🇱🇹' },
+  { name: 'Luxembourg', flag: '🇱🇺' },
+  { name: 'Malaysia', flag: '🇲🇾' },
+  { name: 'Mexico', flag: '🇲🇽' },
+  { name: 'Netherlands', flag: '🇳🇱' },
+  { name: 'New Zealand', flag: '🇳🇿' },
+  { name: 'Norway', flag: '🇳🇴' },
+  { name: 'Philippines', flag: '🇵🇭' },
+  { name: 'Poland', flag: '🇵🇱' },
+  { name: 'Portugal', flag: '🇵🇹' },
+  { name: 'Romania', flag: '🇷🇴' },
+  { name: 'Russia', flag: '🇷🇺' },
+  { name: 'Saudi Arabia', flag: '🇸🇦' },
+  { name: 'Serbia', flag: '🇷🇸' },
+  { name: 'Singapore', flag: '🇸🇬' },
+  { name: 'Slovakia', flag: '🇸🇰' },
+  { name: 'Slovenia', flag: '🇸🇮' },
+  { name: 'South Africa', flag: '🇿🇦' },
+  { name: 'South Korea', flag: '🇰🇷' },
+  { name: 'Spain', flag: '🇪🇸' },
+  { name: 'Sweden', flag: '🇸🇪' },
+  { name: 'Switzerland', flag: '🇨🇭' },
+  { name: 'Thailand', flag: '🇹🇭' },
+  { name: 'Turkey', flag: '🇹🇷' },
+  { name: 'Ukraine', flag: '🇺🇦' },
+  { name: 'United Arab Emirates', flag: '🇦🇪' },
+  { name: 'United Kingdom', flag: '🇬🇧' },
+  { name: 'United States', flag: '🇺🇸' },
+  { name: 'Vietnam', flag: '🇻🇳' },
+]
+
+export function findCountry(name: string): Country | undefined {
+  return COUNTRIES.find((country) => country.name === name)
+}
