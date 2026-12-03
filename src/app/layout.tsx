@@ -10,7 +10,7 @@ import '../styles/globals.css'
 const josefin = Josefin_Sans({
   subsets: ['latin'],
   display: 'swap',
-  variable: '--font-display',
+  variable: '--font-josefin',
 })
 
 export async function generateMetadata(): Promise<Metadata> {

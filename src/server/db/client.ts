@@ -1,5 +1,5 @@
-import { mkdirSync } from 'node:fs'
-import { dirname } from 'node:path'
+import { existsSync, mkdirSync, readFileSync } from 'node:fs'
+import { dirname, join } from 'node:path'
 import { drizzle as drizzlePglite } from 'drizzle-orm/pglite'
 import { drizzle as drizzlePostgres } from 'drizzle-orm/postgres-js'
 import postgres from 'postgres'
@@ -10,6 +10,43 @@ export type Database = Awaited<ReturnType<typeof createDb>>
 
 let pgClient: postgres.Sql | null = null
 let pgliteClient: PGlite | null = null
+
+type PgliteArtifacts = {
+  fsBundle: Blob
+  pgliteWasmModule: WebAssembly.Module
+  initdbWasmModule: WebAssembly.Module
+}
+let pgliteArtifacts: PgliteArtifacts | undefined
+
+// Bundlers rewrite PGlite's `new URL("./pglite.data", import.meta.url)` into a
+// URL from their own realm. Node's fs rejects that object with
+// ERR_INVALID_ARG_TYPE. Supplying the artifacts from string paths keeps the
+// embedded database working in bundled builds; plain Node/tsx keeps its
+// default behavior when the files are not found.
+function loadPgliteArtifacts(): PgliteArtifacts | undefined {
+  if (pgliteArtifacts) return pgliteArtifacts
+  try {
+    const dist = join(
+      process.cwd(),
+      'node_modules',
+      '@electric-sql',
+      'pglite',
+      'dist',
+    )
+    const dataPath = join(dist, 'pglite.data')
+    const wasmPath = join(dist, 'pglite.wasm')
+    const initdbPath = join(dist, 'initdb.wasm')
+    if (![dataPath, wasmPath, initdbPath].every(existsSync)) return undefined
+    pgliteArtifacts = {
+      fsBundle: new Blob([new Uint8Array(readFileSync(dataPath))]),
+      pgliteWasmModule: new WebAssembly.Module(readFileSync(wasmPath)),
+      initdbWasmModule: new WebAssembly.Module(readFileSync(initdbPath)),
+    }
+    return pgliteArtifacts
+  } catch {
+    return undefined
+  }
+}
 
 async function createDb() {
   const url = process.env.DATABASE_URL
@@ -31,7 +68,8 @@ async function createDb() {
   if (!dataDir.startsWith('memory://')) {
     mkdirSync(dirname(dataDir), { recursive: true })
   }
-  const pglite = await PGlite.create(dataDir)
+  const artifacts = loadPgliteArtifacts()
+  const pglite = await PGlite.create(dataDir, artifacts ?? {})
   pgliteClient = pglite
   return drizzlePglite(pglite, { schema })
 }
